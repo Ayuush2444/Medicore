@@ -1,0 +1,16 @@
+
+Running 9 tests using 1 worker
+
+(node:34548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\roles.spec.ts:10:3 › patient reaches an authorized workspace (986ms)
+  ok 2 tests\e2e\roles.spec.ts:10:3 › receptionist reaches an authorized workspace (469ms)
+  ok 3 tests\e2e\roles.spec.ts:10:3 › doctor reaches an authorized workspace (452ms)
+  ok 4 tests\e2e\roles.spec.ts:10:3 › nurse reaches an authorized workspace (531ms)
+  ok 5 tests\e2e\roles.spec.ts:10:3 › lab reaches an authorized workspace (399ms)
+  ok 6 tests\e2e\roles.spec.ts:10:3 › billing reaches an authorized workspace (429ms)
+  ok 7 tests\e2e\roles.spec.ts:10:3 › admin reaches an authorized workspace (453ms)
+  ok 8 tests\e2e\roles.spec.ts:36:1 › Swagger renders the versioned API surface (568ms)
+  ok 9 tests\e2e\roles.spec.ts:41:1 › protected API returns a safe unauthenticated response (281ms)
+
+  9 passed (5.4s)

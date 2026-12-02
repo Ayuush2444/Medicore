@@ -1,0 +1,29 @@
+▶ local role authentication, privacy and workflow
+  ✔ patient can authenticate (60.396ms)
+  ✔ patient2 can authenticate (34.9567ms)
+  ✔ receptionist can authenticate (32.5703ms)
+  ✔ doctor can authenticate (34.3851ms)
+  ✔ nurse can authenticate (36.4686ms)
+  ✔ lab can authenticate (46.9548ms)
+  ✔ billing can authenticate (34.418ms)
+  ✔ admin can authenticate (41.6975ms)
+  ✔ concurrent overlapping bookings are rejected and same-key retry is safe (97.1773ms)
+  ✔ patient cannot mutate another patient appointment (14.7139ms)
+  ✔ receptionist cannot read clinical encounters or issue prescriptions (13.9248ms)
+  ✔ invalid clinician prescription and incomplete lab payloads are rejected (31.02ms)
+  ✔ exchange consent controls FHIR and creates audit evidence (78.8642ms)
+  ✔ FHIR exports four resource types and safely stages an identical retry (106.7729ms)
+  ✔ sandbox worker delivers the persisted notification (16.6524ms)
+  ✔ rescheduling retains appointment identity and changes duration (18.1252ms)
+  ✔ clinician and laboratory roles complete an authorized care workflow (183.0182ms)
+  ✔ administrator provisions and deactivates a synthetic staff account (76.3576ms)
+  ✔ refresh rotates and logout revokes access (31.9895ms)
+✔ local role authentication, privacy and workflow (993.6941ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1057.5285

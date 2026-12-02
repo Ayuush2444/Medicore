@@ -1,0 +1,8 @@
+NAME                   IMAGE                                                                     COMMAND                  SERVICE     CREATED          STATUS                      PORTS
+medicore-analytics-1   sha256:d9bc5451672dd3a1feefd37257cadebf89408c98cfa08f5e63a38d8d22f3f6a5   "uvicorn analytics.a…"   analytics   5 minutes ago    Up 5 minutes (healthy)      127.0.0.1:8000->8000/tcp
+medicore-api-1         sha256:9300c34c2e71b59a194e34504d03f922702358296b1e48adc71730f0b98ea5ae   "docker-entrypoint.s…"   api         2 minutes ago    Up 2 minutes (healthy)      
+medicore-db-1          postgres:17-alpine                                                        "docker-entrypoint.s…"   db          18 minutes ago   Up 8 minutes (healthy)      5432/tcp
+medicore-migrate-1     sha256:54e95d57d2c3d0bf7a1da433f02a0b7b9dc043757e65a2bc5d260fefeeef1bce   "docker-entrypoint.s…"   migrate     2 minutes ago    Exited (0) 10 seconds ago   
+medicore-redis-1       redis:7-alpine                                                            "docker-entrypoint.s…"   redis       18 minutes ago   Up 18 minutes (healthy)     6379/tcp
+medicore-web-1         sha256:adbffaf3277211c803d3153cf25d1c7af2ae05afd02d351066777cf470a6dac6   "docker-entrypoint.s…"   web         2 minutes ago    Up 2 minutes (healthy)      127.0.0.1:3000->3000/tcp
+medicore-worker-1      sha256:c0521a52135055205202a30b3bdc1009c3a9546e6d2bf0eb9a5e7c31879f4ad7   "docker-entrypoint.s…"   worker      2 minutes ago    Up 2 minutes                

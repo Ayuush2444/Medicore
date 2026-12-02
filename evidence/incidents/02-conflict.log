@@ -1,0 +1,1 @@
+Observed in integration suite: one concurrent booking succeeded and one returned HTTP 409.

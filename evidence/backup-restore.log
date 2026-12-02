@@ -1,0 +1,5 @@
+Restore verification passed.
+Matched source and restored counts:
+appointments|6
+lab_results|3
+users|10

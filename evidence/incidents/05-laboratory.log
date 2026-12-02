@@ -1,0 +1,4 @@
+NOTICE:  Composite foreign key rejected the mismatched patient
+BEGIN
+DO
+ROLLBACK

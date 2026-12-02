@@ -1,0 +1,1 @@
+Stopping PostgreSQL made API readiness return HTTP 503. Restart restored readiness to HTTP 200.

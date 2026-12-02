@@ -1,0 +1,218 @@
+ Image medicore-migrate Building 
+ Image medicore-api Building 
+ Image medicore-web Building 
+ Image medicore-analytics Building 
+ Image medicore-worker Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.32kB done
+#1 DONE 0.0s
+
+#2 [worker internal] load build definition from node.Dockerfile
+#2 transferring dockerfile: 697B done
+#2 DONE 0.0s
+
+#3 [analytics internal] load build definition from python.Dockerfile
+#3 transferring dockerfile: 423B done
+#3 DONE 0.0s
+
+#4 [worker internal] load metadata for docker.io/library/node:24-bookworm-slim
+#4 ...
+
+#5 [analytics internal] load metadata for docker.io/library/python:3.11-slim
+#5 DONE 0.4s
+
+#4 [migrate internal] load metadata for docker.io/library/node:24-bookworm-slim
+#4 DONE 0.5s
+
+#6 [analytics internal] load .dockerignore
+#6 transferring context: 127B done
+#6 DONE 0.0s
+
+#7 [analytics internal] load build context
+#7 transferring context: 10.95kB 0.0s done
+#7 DONE 0.0s
+
+#8 [analytics 1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#8 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#8 DONE 0.0s
+
+#9 [web base 1/9] FROM docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#9 resolve docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.0s done
+#9 DONE 0.0s
+
+#10 [analytics 4/5] RUN python -m venv /opt/venv && /opt/venv/bin/pip install --no-cache-dir -r requirements.txt     && useradd --create-home --uid 10001 analytics
+#10 CACHED
+
+#11 [analytics 2/5] WORKDIR /app
+#11 CACHED
+
+#12 [analytics 3/5] COPY requirements.txt .
+#12 CACHED
+
+#13 [analytics 5/5] COPY analytics ./analytics
+#13 CACHED
+
+#14 [migrate internal] load build context
+#14 transferring context: 204.80kB 0.0s done
+#14 DONE 0.0s
+
+#15 [web internal] load build context
+#15 transferring context: 1.56kB done
+#15 DONE 0.0s
+
+#16 [api base 8/9] COPY --chown=node:node database/migrations ./database/migrations
+#16 CACHED
+
+#17 [api base 6/9] RUN npm ci --ignore-scripts
+#17 CACHED
+
+#18 [api base 3/9] COPY package*.json ./
+#18 CACHED
+
+#19 [api base 5/9] COPY frontend/package.json ./frontend/
+#19 CACHED
+
+#20 [api base 4/9] COPY backend/package.json ./backend/
+#20 CACHED
+
+#21 [api base 7/9] COPY --chown=node:node backend ./backend
+#21 CACHED
+
+#22 [web base 9/9] COPY --chown=node:node database/seeds ./database/seeds
+#22 CACHED
+
+#23 [web base 8/9] COPY --chown=node:node database/migrations ./database/migrations
+#23 CACHED
+
+#24 [web base 4/9] COPY backend/package.json ./backend/
+#24 CACHED
+
+#25 [web base 6/9] RUN npm ci --ignore-scripts
+#25 CACHED
+
+#26 [web base 3/9] COPY package*.json ./
+#26 CACHED
+
+#27 [web base 5/9] COPY frontend/package.json ./frontend/
+#27 CACHED
+
+#28 [web base 7/9] COPY --chown=node:node backend ./backend
+#28 CACHED
+
+#29 [web web 2/3] RUN chown node:node /app/frontend
+#29 CACHED
+
+#30 [web web 1/3] COPY --chown=node:node frontend ./frontend
+#30 CACHED
+
+#31 [web base 9/9] COPY --chown=node:node database/seeds ./database/seeds
+#31 CACHED
+
+#32 [web base 2/9] WORKDIR /app
+#32 CACHED
+
+#33 [web web 3/3] RUN npm run build -w frontend
+#33 CACHED
+
+#34 [migrate] exporting to image
+#34 exporting layers done
+#34 exporting manifest sha256:c2a611a8532aa09bdfa0c3a62db06a27001f8aa97fa17ab020bcbab3765bbcd8 0.0s done
+#34 exporting config sha256:8cb916bbbb1cde6a17282cb0b921c9934379b49a8497f57b2a055dc0e3fe7f54
+#34 exporting config sha256:8cb916bbbb1cde6a17282cb0b921c9934379b49a8497f57b2a055dc0e3fe7f54 done
+#34 exporting attestation manifest sha256:bf32d6cfb14e18e58dfcb770f50817b2ad1ec265ec39865604379726dc98ecf6 0.1s done
+#34 exporting manifest list sha256:439d5d2262284fb400acd944d0986b99c04473af2ed43c9846a014907eeb93bd
+#34 ...
+
+#35 [analytics] exporting to image
+#35 exporting layers done
+#35 exporting manifest sha256:6cc1b386737f8918606301f0ca9a8aec5f1eab07501f5861b1b7f19c3f77ce44 done
+#35 exporting config sha256:5de3effe37458415ac6fa6a334c1d8e149ae2beffbb9980f74aa6863fa5eaad5 done
+#35 exporting attestation manifest sha256:e018d50b352fdc606454b9e1c839cfe93d98469c2a74f07c0b3ac5558b674fe8 0.0s done
+#35 exporting manifest list sha256:24d9a63ea7e7860f26b2a62e633d1574e4db37ae7ba316e7d986b2dd170a15d7 0.0s done
+#35 naming to docker.io/library/medicore-analytics:latest 0.0s done
+#35 unpacking to docker.io/library/medicore-analytics:latest 0.0s done
+#35 DONE 0.2s
+
+#36 [api] exporting to image
+#36 exporting layers done
+#36 exporting manifest sha256:edf7c01fe820173887af22d57bad63b18ec944d1aaf0703638656ccf8f061621 done
+#36 exporting config sha256:19782ed04ba426d7a38d80bf44e853a5fc853d104e0d1b04ed393af5551fc7d3 0.0s done
+#36 exporting attestation manifest sha256:1694ec1e9906c01020c117b02f1361fb9ea20c0d5aee89ee8fe989059fc701f1 0.1s done
+#36 exporting manifest list sha256:12ef231dbd47a63cd543eca48abe3fa9a7e6447b8cf1a85f860e97a1f124f843 0.0s done
+#36 naming to docker.io/library/medicore-api:latest 0.0s done
+#36 unpacking to docker.io/library/medicore-api:latest 0.0s done
+#36 DONE 0.3s
+
+#34 [migrate] exporting to image
+#34 exporting manifest list sha256:439d5d2262284fb400acd944d0986b99c04473af2ed43c9846a014907eeb93bd 0.0s done
+#34 naming to docker.io/library/medicore-migrate:latest 0.0s done
+#34 unpacking to docker.io/library/medicore-migrate:latest 0.0s done
+#34 DONE 0.3s
+
+#37 [worker] exporting to image
+#37 exporting layers done
+#37 exporting manifest sha256:45cedb46232c489bb26949ecad8d18197942c48ab85c888ac119b7039ac54855 done
+#37 exporting config sha256:8a600359b54fccb0a91357c71cf33469f10d832af37ba9e8a1c9ec255da136ca 0.0s done
+#37 exporting attestation manifest sha256:f855a17d48b1b539b581c8298bdb7632b0cacf376cd193f0bbf9b3ad90d4b927 0.1s done
+#37 exporting manifest list sha256:8b0b002b3a506154f63f9d70c7b1eb70b91d7d3c956351da313c457475818968 0.0s done
+#37 naming to docker.io/library/medicore-worker:latest 0.0s done
+#37 unpacking to docker.io/library/medicore-worker:latest 0.0s done
+#37 DONE 0.3s
+
+#38 [web] exporting to image
+#38 exporting layers done
+#38 exporting manifest sha256:bc1d3cd0a1d45b7e77e6fa6fadd310803802b39d1df533224fd097e28b32847d 0.0s done
+#38 exporting config sha256:f17f5f5789db082d2c14be5132aac1c2e8ae710a25e001ae684ddb9561edc932 0.0s done
+#38 exporting attestation manifest sha256:ff6e616712fca5ea853f87aec788c09134abb3482c38d367b04affe497520b68 0.0s done
+#38 exporting manifest list sha256:d2b4ebd3ba72f03de99e35a164f2183a5ffb66b120eb63e127aceb7bb905a81e 0.0s done
+#38 naming to docker.io/library/medicore-web:latest done
+#38 unpacking to docker.io/library/medicore-web:latest 0.0s done
+#38 DONE 0.3s
+
+#39 [analytics] resolving provenance for metadata file
+#39 DONE 0.1s
+
+#40 [api] resolving provenance for metadata file
+#40 DONE 0.1s
+
+#41 [worker] resolving provenance for metadata file
+#41 DONE 0.1s
+
+#42 [migrate] resolving provenance for metadata file
+#42 DONE 0.0s
+
+#43 [web] resolving provenance for metadata file
+#43 DONE 0.0s
+ Image medicore-migrate Built 
+ Image medicore-worker Built 
+ Image medicore-analytics Built 
+ Image medicore-api Built 
+ Image medicore-web Built 
+ Container medicore-analytics-1 Running 
+ Container medicore-worker-1 Running 
+ Container medicore-db-1 Running 
+ Container medicore-redis-1 Running 
+ Container medicore-api-1 Running 
+ Container medicore-web-1 Running 
+ Container medicore-db-1 Waiting 
+ Container medicore-db-1 Healthy 
+ Container medicore-migrate-1 Starting 
+ Container medicore-migrate-1 Started 
+ Container medicore-migrate-1 Waiting 
+ Container medicore-migrate-1 Exited 
+ Container medicore-api-1 Waiting 
+ Container medicore-api-1 Healthy 
+ Container medicore-db-1 Waiting 
+ Container medicore-redis-1 Waiting 
+ Container medicore-migrate-1 Waiting 
+ Container medicore-api-1 Waiting 
+ Container medicore-web-1 Waiting 
+ Container medicore-analytics-1 Waiting 
+ Container medicore-worker-1 Waiting 
+ Container medicore-migrate-1 Exited 
+ Container medicore-db-1 Healthy 
+ Container medicore-redis-1 Healthy 
+ Container medicore-api-1 Healthy 
+ Container medicore-worker-1 Healthy 
+ Container medicore-analytics-1 Healthy 
+ Container medicore-web-1 Healthy 

@@ -1,0 +1,10 @@
+ Container medicore-db-1 Running 
+ Container medicore-db-1 Waiting 
+ Container medicore-db-1 Healthy 
+ Container medicore-migrate-1 Starting 
+ Container medicore-migrate-1 Started 
+ Container medicore-migrate-1 Waiting 
+ Container medicore-migrate-1 Exited 
+ Container medicore-seed-run-4262fac51733 Creating 
+ Container medicore-seed-run-4262fac51733 Created 
+Synthetic demonstration accounts and provider schedules are ready

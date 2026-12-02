@@ -1,0 +1,134 @@
+ Image medicore-migrate Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 534B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from node.Dockerfile
+#2 transferring dockerfile: 697B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+#3 DONE 22.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 127B done
+#4 DONE 0.0s
+
+#5 [base 1/9] FROM docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#5 resolve docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 204.80kB 0.0s done
+#6 DONE 0.0s
+
+#7 [base 3/9] COPY package*.json ./
+#7 CACHED
+
+#8 [base 5/9] COPY frontend/package.json ./frontend/
+#8 CACHED
+
+#9 [base 6/9] RUN npm ci --ignore-scripts
+#9 CACHED
+
+#10 [base 8/9] COPY --chown=node:node database/migrations ./database/migrations
+#10 CACHED
+
+#11 [base 2/9] WORKDIR /app
+#11 CACHED
+
+#12 [base 4/9] COPY backend/package.json ./backend/
+#12 CACHED
+
+#13 [base 7/9] COPY --chown=node:node backend ./backend
+#13 CACHED
+
+#14 [base 9/9] COPY --chown=node:node database/seeds ./database/seeds
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:c2a611a8532aa09bdfa0c3a62db06a27001f8aa97fa17ab020bcbab3765bbcd8 done
+#15 exporting config sha256:8cb916bbbb1cde6a17282cb0b921c9934379b49a8497f57b2a055dc0e3fe7f54 done
+#15 exporting attestation manifest sha256:73b859a45c248ec3f8d863272bda7f323e15260266b7f1488321ee005dcf0a9f 0.0s done
+#15 exporting manifest list sha256:1e96964da3d7fdf54ebdf101347c90ad0756641d7e59cf70b8ddf284f5f7751f 0.0s done
+#15 naming to docker.io/library/medicore-migrate:latest done
+#15 unpacking to docker.io/library/medicore-migrate:latest
+#15 unpacking to docker.io/library/medicore-migrate:latest done
+#15 DONE 0.1s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image medicore-migrate Built 
+ Container medicore-db-1 Running 
+ Container medicore-db-1 Waiting 
+ Container medicore-db-1 Healthy 
+ Container medicore-migrate-1 Starting 
+ Container medicore-migrate-1 Started 
+ Image medicore-seed Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 950B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from node.Dockerfile
+#2 transferring dockerfile: 697B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+#3 DONE 0.6s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 127B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.12kB done
+#5 DONE 0.0s
+
+#6 [base 1/9] FROM docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#6 resolve docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.0s done
+#6 DONE 0.0s
+
+#7 [base 4/9] COPY backend/package.json ./backend/
+#7 CACHED
+
+#8 [base 6/9] RUN npm ci --ignore-scripts
+#8 CACHED
+
+#9 [base 7/9] COPY --chown=node:node backend ./backend
+#9 CACHED
+
+#10 [base 2/9] WORKDIR /app
+#10 CACHED
+
+#11 [base 3/9] COPY package*.json ./
+#11 CACHED
+
+#12 [base 5/9] COPY frontend/package.json ./frontend/
+#12 CACHED
+
+#13 [base 8/9] COPY --chown=node:node database/migrations ./database/migrations
+#13 CACHED
+
+#14 [base 9/9] COPY --chown=node:node database/seeds ./database/seeds
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:d5674a0a84a49c72e7fdedccfbe1f1746b889c85d0f005c660d5304a7f2f88e2 0.0s done
+#15 exporting config sha256:6fa1902dec51549d013596a508d0c1f2bab6e7e629546aef4f3c5d14506e3f8a 0.0s done
+#15 exporting attestation manifest sha256:7ff565fcccbc49d7742c43577ab3bfbb2a14ae6d9541786c4ee1536511a3e4dc 0.0s done
+#15 exporting manifest list sha256:b6aaa7ad0d3212885052ee6deb714c5fa975e769d9169496fec500c2265f98e4 0.0s done
+#15 naming to docker.io/library/medicore-seed:latest
+#15 naming to docker.io/library/medicore-seed:latest done
+#15 unpacking to docker.io/library/medicore-seed:latest done
+#15 DONE 0.1s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image medicore-seed Built 
+ Container medicore-migrate-1 Waiting 
+ Container medicore-migrate-1 Exited 
+ Container medicore-seed-run-358e6e665fb9 Creating 
+ Container medicore-seed-run-358e6e665fb9 Created 
+Synthetic demonstration accounts and provider schedules are ready

@@ -1,0 +1,18 @@
+
+> test
+> node --test backend/test/*.test.mjs
+
+✔ patients can cancel eligible appointments (0.533ms)
+✔ patients cannot confirm appointments (0.096ms)
+✔ front desk cannot mark a clinical encounter complete (0.0615ms)
+✔ clinicians can complete active appointments (0.0546ms)
+✔ terminal states cannot reopen (0.7711ms)
+✔ workflow cannot skip check-in (0.0887ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63.6556
