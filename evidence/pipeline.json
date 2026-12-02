@@ -1,0 +1,54 @@
+[
+  {
+    "step": "node-tests",
+    "exitCode": 0
+  },
+  {
+    "step": "typecheck",
+    "exitCode": 0
+  },
+  {
+    "step": "python-tests",
+    "exitCode": 0
+  },
+  {
+    "step": "python-lint",
+    "exitCode": 0
+  },
+  {
+    "step": "python-format",
+    "exitCode": 0
+  },
+  {
+    "step": "compose-config",
+    "exitCode": 0
+  },
+  {
+    "step": "npm-audit",
+    "exitCode": 0
+  },
+  {
+    "step": "python-audit",
+    "exitCode": 0
+  },
+  {
+    "step": "docker-build",
+    "exitCode": 0
+  },
+  {
+    "step": "synthetic-seed",
+    "exitCode": 0
+  },
+  {
+    "step": "migrations",
+    "exitCode": 0
+  },
+  {
+    "step": "stack-tests",
+    "exitCode": 0
+  },
+  {
+    "step": "browser-tests",
+    "exitCode": 0
+  }
+]

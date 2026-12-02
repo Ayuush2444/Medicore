@@ -1,0 +1,7 @@
+record_id,test_code,unit,value
+syn-001,SYN-A,unit/A,13
+syn-002,SYN-B,unit/B,6
+syn-001,SYN-A,unit/A,14
+syn-003,SYN-B,unit/A,10
+syn-004,SYN-A,unit/A,
+"malformed

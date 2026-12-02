@@ -1,0 +1,23 @@
+{
+  "kind": "laboratory",
+  "accepted": 2,
+  "rejected": 4,
+  "issues": [
+    {
+      "line": 6,
+      "reason": "missing_or_extra_fields"
+    },
+    {
+      "line": 6,
+      "reason": "malformed_csv"
+    },
+    {
+      "line": 4,
+      "reason": "duplicate_or_invalid_value"
+    },
+    {
+      "line": 5,
+      "reason": "duplicate_or_invalid_value"
+    }
+  ]
+}

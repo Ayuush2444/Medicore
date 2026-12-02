@@ -1,0 +1,11 @@
+{
+  "id": "8ef51792-f8e7-412a-a35d-e546abd98560",
+  "resourceType": "Encounter",
+  "status": "finished",
+  "class": {
+    "code": "AMB"
+  },
+  "subject": {
+    "reference": "Patient/5956cf4d-bd58-48f5-84d0-d727a8317aa2"
+  }
+}

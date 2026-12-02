@@ -1,0 +1,15 @@
+{
+  "id": "2bdc4604-bf0c-49af-95a8-bed13dd012df",
+  "resourceType": "Appointment",
+  "status": "fulfilled",
+  "start": "2026-11-29T04:00:00.000Z",
+  "end": "2026-11-29T04:20:00.000Z",
+  "participant": [
+    {
+      "actor": {
+        "reference": "Patient/5956cf4d-bd58-48f5-84d0-d727a8317aa2"
+      },
+      "status": "accepted"
+    }
+  ]
+}

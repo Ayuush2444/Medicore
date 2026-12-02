@@ -1,0 +1,13 @@
+.venv/
+node_modules/
+.next/
+.env
+.npm-cache/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+playwright-report/
+test-results/
+database/backups/
+
+infrastructure/nginx/tls/

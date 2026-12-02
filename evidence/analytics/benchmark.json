@@ -1,0 +1,12 @@
+{
+  "rows": 10000,
+  "csv_accepted": 10000,
+  "csv_elapsed_ms": 51.1,
+  "in_process_api_elapsed_ms": [
+    34.99,
+    31.94,
+    49.21,
+    35.44,
+    49.66
+  ]
+}

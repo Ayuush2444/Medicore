@@ -1,0 +1,11 @@
+{
+  "kind": "operations",
+  "accepted": 1,
+  "rejected": 1,
+  "issues": [
+    {
+      "line": 3,
+      "reason": "duplicate_or_invalid_value"
+    }
+  ]
+}

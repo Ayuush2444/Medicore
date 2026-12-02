@@ -1,0 +1,112 @@
+name: medicore
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: medicore
+      POSTGRES_DB: medicore
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    networks: [data]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U medicore -d medicore"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: [redis-server, --appendonly, "yes"]
+    volumes: [redisdata:/data]
+    networks: [data]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+  migrate:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/node.Dockerfile
+    environment: &database
+      DATABASE_URL: postgresql://medicore:${POSTGRES_PASSWORD}@db:5432/medicore
+    command: [node, --import, tsx, backend/src/migrate.ts]
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [data]
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/node.Dockerfile
+    environment:
+      <<: *database
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      HOST: 0.0.0.0
+    command: [node, --import, tsx, backend/src/server.ts]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    networks: [data, web]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://localhost:4000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/node.Dockerfile
+      target: web
+    environment:
+      API_ORIGIN: http://api:4000
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      api: {condition: service_healthy}
+    networks: [web]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://localhost:3000/api/v1/openapi.json').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+  analytics:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/python.Dockerfile
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+  worker:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/node.Dockerfile
+    environment: *database
+    command: [node, --import, tsx, backend/src/worker.ts]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    networks: [data]
+    restart: unless-stopped
+  seed:
+    profiles: [tools]
+    build:
+      context: .
+      dockerfile: infrastructure/docker/node.Dockerfile
+    environment:
+      <<: *database
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+    command: [node, --import, tsx, backend/src/seed.ts]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    networks: [data]
+networks:
+  data: {internal: true}
+  web: {}
+volumes:
+  pgdata:
+  redisdata:
+

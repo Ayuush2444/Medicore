@@ -1,0 +1,15 @@
+{
+  "id": "098c9430-cc8c-408c-8826-3075f4b2a64f",
+  "resourceType": "Observation",
+  "status": "final",
+  "code": {
+    "text": "SYN-A"
+  },
+  "subject": {
+    "reference": "Patient/5956cf4d-bd58-48f5-84d0-d727a8317aa2"
+  },
+  "valueQuantity": {
+    "value": 13,
+    "unit": "unit/A"
+  }
+}
